@@ -10,22 +10,56 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
+
+from dotenv import load_dotenv
+
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+load_dotenv(BASE_DIR / '.env')  # Carrega as variáveis de ambiente do arquivo .env
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-@=jj@l0h4*1c%7_vp&xor8uk6hpgo_cgl3fo8_9!2y(7&5u==n'
+SECRET_KEY = os.getenv('SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv('DEBUG', 'False').lower() == 'true'
 
-ALLOWED_HOSTS = ["localhost", "127.0.0.1", "testserver"]
+SECURE_SSL_REDIRECT = os.getenv(
+    'SECURE_SSL_REDIRECT', 'False'
+).lower() == 'true'
+
+SESSION_COOKIE_SECURE = os.getenv(
+    'SESSION_COOKIE_SECURE', 'False'
+).lower() == 'true'
+
+CSRF_COOKIE_SECURE = os.getenv(
+    'CSRF_COOKIE_SECURE', 'False'
+).lower() == 'true'
+
+SECURE_HSTS_SECONDS = int(
+    os.getenv('SECURE_HSTS_SECONDS', '0')
+)
+
+SECURE_HSTS_INCLUDE_SUBDOMAINS = os.getenv(
+    'SECURE_HSTS_INCLUDE_SUBDOMAINS', 'False'
+).lower() == 'true'
+
+SECURE_HSTS_PRELOAD = os.getenv(
+    'SECURE_HSTS_PRELOAD', 'False'
+).lower() == 'true'
+
+
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.getenv('ALLOWED_HOSTS', '').split(',') #lê a variável do .env, separa os endereços pelas vírgulas
+    if host.strip() #ignora valores vazios
+]
 
 
 # Application definition
@@ -118,7 +152,10 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
 MEDIA_URL = "/media/"
+
 MEDIA_ROOT = BASE_DIR / "media"
 
 
@@ -134,3 +171,51 @@ MAILERS = {
 LOGIN_REDIRECT_URL = "lista_produtos"
 LOGOUT_REDIRECT_URL = "home"
 LOGIN_URL = "login"
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'formatters': {
+        'verbose':{
+            'format': '{asctime} {levelname} {name} {message}',
+            'style': '{',
+        },
+    },
+
+    'handlers': {
+        'arquivo': {
+            'level': 'INFO',
+            'class': 'logging.handlers.TimedRotatingFileHandler',
+            'filename': BASE_DIR / 'logs' / 'django.log',
+            'formatter': 'verbose',
+            'encoding': 'utf-8',
+            'when': 'midnight',
+            'interval': 1,
+            'backupCount': 30,
+
+        },
+    },
+
+    'loggers': {
+        'django': {
+            'handlers': ['arquivo'],
+            'level': 'INFO',
+            'propagate': True,
+        },
+        'catalogo': {
+            'handlers': ['arquivo'],
+            'level': 'INFO',
+            'propagate': False,
+        },
+        'usuarios': {
+            'handlers': ['arquivo'],
+            'level': 'INFO',
+            'propagate': False,
+        },
+        'django.request': {
+            'handlers': ['arquivo'],
+            'level': 'ERROR',
+            'propagate': False,
+        },
+    },
+}

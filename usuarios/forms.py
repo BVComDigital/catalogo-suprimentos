@@ -1,10 +1,8 @@
-from django import forms 
+from django import forms
 from django.contrib.auth import get_user_model
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import Group
 from django.db import transaction
-
-
 
 Usuario = get_user_model()
 
@@ -25,7 +23,7 @@ class CadastroUsuarioForm(UserCreationForm):
             usuario.save()
             self.save_m2m()
 
-      return usuario
+      return usuario 
 
    def _save_m2m(self):
     super()._save_m2m()
@@ -33,7 +31,6 @@ class CadastroUsuarioForm(UserCreationForm):
     self.instance.groups.add(
         self.cleaned_data['grupo']
     )
-
 
 
 
@@ -51,7 +48,7 @@ class EditarUsuarioForm(forms.ModelForm):
 
    class Meta:
       model = Usuario
-      fields = ['username', 'first_name', 'last_name', 'email',  'grupo', 'ativo']
+      fields = ['username', 'first_name', 'last_name', 'email',  'grupo', 'ativo']  # noqa: RUF012
 
    
    def __init__(self, *args, **kwargs):

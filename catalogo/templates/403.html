@@ -7,7 +7,17 @@
 
     <p>Você não possui permissão para realizar esta operação.</p>
 
-    <a href="{% url 'lista_produtos' %}">
-        Voltar ao catálogo
-    </a>
+    {% if perms.catalogo.view_produto %}
+        <a href="{% url 'lista_produtos' %}">
+            Voltar ao catálogo
+        </a>
+    {% elif perms.usuarios.gerenciar_usuarios %}
+        <a href="{% url 'lista_usuarios' %}">
+            Voltar à gestão de usuários
+        </a>
+    {% else %}
+        <a href="{% url 'home' %}">
+            Voltar ao início
+        </a>
+    {% endif %}
 {% endblock %}

@@ -14,3 +14,12 @@ media/
 
 # VS Code
 .vscode/
+
+# Arquivos estáticos coletados para produção
+staticfiles/
+
+# Cópias de segurança do banco de dados
+backups/
+
+# Registros da aplicação
+logs/

@@ -1,11 +1,9 @@
-from typing import Any
-
 from django.contrib import admin
 from django.db import transaction
-from django.db.models import F, DecimalField, ExpressionWrapper
+from django.db.models import DecimalField, ExpressionWrapper, F
 from django.db.models.functions import NullIf
-from django.http import HttpRequest
-from .models import Categoria, Produto, HistoricoProduto
+
+from .models import Categoria, HistoricoProduto, Produto
 from .services import registrar_historico_produto
 
 admin.site.register(Categoria)
@@ -91,6 +89,21 @@ class ProdutoAdmin(admin.ModelAdmin):
         )
 
         super().delete_model(request, obj)
+        
+
+   def delete_queryset(self, request, queryset):
+      with transaction.atomic():
+         for obj in queryset:
+               HistoricoProduto.objects.create(
+                  produto=obj,
+                  produto_nome=obj.nome,
+                  usuario=request.user,
+                  campo='exclusao',
+                  valor_anterior=str(obj.nome),
+                  valor_novo='Produto excluído'
+               )
+
+         super().delete_queryset(request, queryset)
          
 
 @admin.register(HistoricoProduto)

@@ -8,6 +8,8 @@
 
     <p>Conheça nossa seleção de produtos.</p>
 
-    <a href="{% url 'login' %}">Entrar no sistema</a>
+    {% if not user.is_authenticated %}
+        <a href="{% url 'login' %}">Entrar no sistema</a>
+    {% endif %}
 
 {% endblock %}

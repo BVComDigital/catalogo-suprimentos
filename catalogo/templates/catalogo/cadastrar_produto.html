@@ -6,6 +6,12 @@
 {% block content %}
 <h1>Cadastrar produtos</h1>
 
+<p>
+    <a href="{% url 'lista_produtos' %}">
+        ← Voltar à lista de produtos
+    </a>
+</p>
+
 <form method="POST" enctype="multipart/form-data">
 {% comment %} enctype="multipart/form-data": permite enviar arquivos, como imagens {% endcomment %}
 

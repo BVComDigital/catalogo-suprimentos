@@ -63,13 +63,13 @@ class Produto(models.Model):
 
    
    class Meta:
-      constraints = [
+      constraints = (
          models.CheckConstraint(
             condition=Q(custo__lte=F('preco')),
             name='custo_menor_ou_igual_preco',
             violation_error_message='O preço de venda não pode ser inferior ao preço de custo.'
-         )
-      ]
+         ),
+      )
 
 
 CAMPOS_AUDITAVEIS = [

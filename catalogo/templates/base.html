@@ -18,26 +18,49 @@
         {% if user.is_authenticated %}
         
             <p>Olá, {{ user.username }}!</p>
+            <nav class="menu-navegacao">
+                <ul>
+                    <li>
+                        <a href="{% url 'home' %}">Início</a>
+                    </li>
+                    {% if perms.catalogo.view_produto %}
+                        <li>
+                            <a href="{% url 'lista_produtos' %}">Produtos</a>
+                        </li>
+                    {% endif %}
 
-            <form method="POST" action="{% url 'logout' %}">
-                {% csrf_token %}
-                <button type="submit">Sair</button>
-            </form>
+                    {% if perms.usuarios.gerenciar_usuarios  %}
+                        <li>
+                            <a href="{% url 'lista_usuarios' %}">Usuários</a>
+                        </li>
+                    {% endif %}
+
+                    <li>
+                        <form method="POST" action="{% url 'logout' %}">
+                            {% csrf_token %}
+                            <button type="submit">Sair</button>
+                        </form>
+
+                    </li>
+                </ul>
+
+            </nav>
 
         {% endif %}
 
     </header>
+    
+    <div class="mensagens-container">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="mensagem {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
 
     <main>
-        <div class="mensagens-container">
-            {% if messages %}
-                {% for message in messages %}
-                    <div class="mensagem {{ message.tags }}">
-                        {{ message }}
-                    </div>
-                {% endfor %}
-            {% endif %}
-        </div>
 
         {% block content %}
 

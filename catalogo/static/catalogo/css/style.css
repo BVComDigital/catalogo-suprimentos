@@ -118,6 +118,7 @@ footer {
     font-size: 14px;
     font-weight: 500;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: opacity 0.5s ease;
 }
 
 .mensagem.success {
@@ -388,6 +389,14 @@ footer {
 
 @media (max-width: 600px) {
 
+    header {
+        padding: 25px 15px;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
     .detalhe-produto {
         margin: 15px 10px;
         padding: 15px;
@@ -448,4 +457,56 @@ footer {
         text-align: center;
     }
 
+    .menu-navegacao ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+}
+
+/* Menu de navegação */
+
+.menu-navegacao {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+}
+
+.menu-navegacao ul {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu-navegacao a {
+    text-decoration: none;
+    font-weight: bold;
+    color: inherit;
+}
+
+.menu-navegacao a:hover {
+    text-decoration: underline;
+}
+
+.menu-navegacao form {
+    margin: 0;
+}
+
+.menu-navegacao button {
+    background: none;
+    border: none;
+    color: inherit;
+    font: inherit;
+    font-weight: bold;
+    padding: 0;
+    cursor: pointer;
+}
+
+.menu-navegacao button:hover {
+    text-decoration: underline;
 }

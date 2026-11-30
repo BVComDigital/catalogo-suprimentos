@@ -3,9 +3,15 @@
 
 {% block title %}Editar produto {% endblock title %}
 
+
 {% block content %}
 <h1>Editar produto: {{ produto.nome }} </h1>
 
+<p>
+    <a href="{% url 'lista_produtos' %}">
+        ← Voltar à lista de produtos
+    </a>
+</p>
 <section class='auditoria'>
     <h2>Histórico do produto</h2>
 

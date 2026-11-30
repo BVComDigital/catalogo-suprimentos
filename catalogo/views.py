@@ -1,10 +1,11 @@
-from django.shortcuts import render, redirect, get_object_or_404
-from django.db import transaction, IntegrityError
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, permission_required
 from django.core.paginator import Paginator
-from .models import Produto, Categoria, HistoricoProduto, CAMPOS_AUDITAVEIS
+from django.db import IntegrityError, transaction
+from django.shortcuts import get_object_or_404, redirect, render
+
 from .forms import ProdutoForm
+from .models import CAMPOS_AUDITAVEIS, Categoria, HistoricoProduto, Produto
 from .services import registrar_historico_produto
 
 
